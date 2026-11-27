@@ -1,0 +1,11 @@
+# Gerados pelo criar_infra.sh — contêm chave SSH, senhas e IDs
+*.pem
+infos-projeto.txt
+evidencias.txt
+deploy.log
+user-data/
+.env
+
+__pycache__/
+*.pyc
+.DS_Store
