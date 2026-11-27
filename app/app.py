@@ -23,9 +23,9 @@ CREATE TABLE IF NOT EXISTS noticias (
 """
 
 NOTICIAS_INICIAIS = [
-    ("Aplicação do projeto de Redes II entra no ar na AWS",
+    ("Aplicação do projeto de Redes entra no ar na AWS",
      "Portal roda em três máquinas EC2 com Ubuntu 26.04, separadas em banco de dados, proxy reverso e aplicação.",
-     "O portal que você está lendo foi publicado como projeto final da disciplina de Redes II.\n\n"
+     "O portal que você está lendo foi publicado como projeto final da disciplina de Redes.\n\n"
      "A infraestrutura usa três máquinas virtuais na mesma VPC: a VM 01 guarda as notícias no PostgreSQL, "
      "a VM 02 recebe os acessos da internet pelo Nginx e a VM 03 executa a aplicação em Python.\n\n"
      "A comunicação interna acontece apenas pelos endereços IP privados da rede 10.0.1.0/24.",
@@ -55,7 +55,7 @@ TEMPLATES = {
     "base.html": """<!doctype html>
 <html lang="pt-br"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block titulo %}Portal de Notícias{% endblock %} - Redes II</title>
+<title>{% block titulo %}Portal de Notícias{% endblock %} - Redes</title>
 <style>
  *{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#fafafa;color:#1a1a1a}
  header{background:#111;color:#fff;padding:18px 0;border-bottom:4px solid #c8102e}
@@ -94,7 +94,7 @@ TEMPLATES = {
  </nav>
 </div></header>
 <main class="wrap">{% block conteudo %}{% endblock %}</main>
-<footer><div class="wrap">Projeto Final Redes II &middot; atendido por <b>{{ servidor }}</b> &middot;
+<footer><div class="wrap">Projeto Final Redes &middot; atendido por <b>{{ servidor }}</b> &middot;
  banco em <b>{{ db_host }}</b> &middot; seu IP visto pelo proxy: <b>{{ ip_cliente }}</b></div></footer>
 </body></html>""",
 

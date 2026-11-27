@@ -1,6 +1,6 @@
 # Portal de Notícias na AWS — 3 camadas com proxy reverso e TLS
 
-Projeto final da disciplina **Redes II** (Engenharia de Software — UniCatólica).
+Projeto final da disciplina **Redes** (Engenharia de Software — UniCatólica).
 Um portal de notícias publicado na AWS em **três máquinas EC2 com Ubuntu Server 26.04**: banco de dados, proxy reverso e aplicação ficam em VMs separadas, na mesma VPC, conversando só por IP privado. O acesso externo é feito só por **HTTPS na porta 8443**, com domínio próprio e certificado Let's Encrypt.
 
 Toda a infraestrutura sobe com **um único script** (`criar_infra.sh`) rodado no AWS CloudShell, sem containers.

@@ -1,4 +1,4 @@
-# Projeto Final Redes II — Passo a passo (jeito mais fácil)
+# Projeto Final Redes — Passo a passo (jeito mais fácil)
 
 Tempo total: ~20 minutos. Você só edita 2 linhas e roda 1 comando.
 
