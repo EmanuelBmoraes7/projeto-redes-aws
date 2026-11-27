@@ -10,13 +10,13 @@ Toda a infraestrutura sobe com **um único script** (`criar_infra.sh`) rodado no
 ## Arquitetura
 
 ```mermaid
-flowchart LR
-    U([Usuário]) -- "HTTPS :8443" --> IGW[Internet Gateway]
-    DNS[(DuckDNS<br/>registro A → Elastic IP)] -. resolve .- U
+flowchart TB
+    U([Usuário na internet]) -. "1. resolve o domínio" .-> DNS[("DuckDNS<br/>registro A → Elastic IP")]
+    U -- "2. HTTPS :8443" --> IGW[Internet Gateway]
     subgraph VPC["VPC 10.0.0.0/16 · sub-rede 10.0.1.0/24"]
-        IGW --> P["VM 02 · Proxy<br/>Nginx + TLS<br/>10.0.1.20 · Elastic IP"]
-        P -- "HTTP :8000" --> A["VM 03 · Aplicação<br/>Flask + Gunicorn (systemd)<br/>10.0.1.30"]
-        A -- "TCP :5432" --> D["VM 01 · Banco<br/>PostgreSQL<br/>10.0.1.10"]
+        IGW --> P["VM 02 · Proxy reverso<br/>Nginx + TLS · 10.0.1.20<br/>Elastic IP"]
+        P -- "HTTP :8000" --> A["VM 03 · Aplicação<br/>Flask + Gunicorn · 10.0.1.30"]
+        A -- "TCP :5432" --> D["VM 01 · Banco<br/>PostgreSQL · 10.0.1.10"]
     end
 ```
 
