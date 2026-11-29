@@ -59,6 +59,7 @@ O script gera `infos-projeto.txt`, com IDs, IPs e senhas, e a chave `projeto-red
 
 ```
 criar_infra.sh          # provisiona VPC, sub-rede, rotas, SGs, chave, Elastic IP e as 3 VMs (user-data)
+apagar_infra.sh         # remove tudo que o criar_infra.sh criou (cobrança zero)
 app/app.py              # código do portal (o mesmo embutido no user-data da VM 03)
 docs/PASSO-A-PASSO.md   # roteiro de deploy, evidências e limpeza
 ```
